@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flyer Planet Net</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .flyer {
+            width: 800px;
+            height: 1000px;
+            background: linear-gradient(135deg, #0a1e3d 0%, #1a3d6b 50%, #2563a8 100%);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .flyer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-enhanced {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo-enhanced svg {
+            width: 200px;
+            height: 200px;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+        }
+
+        .main-title {
+            font-size: 48px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 28px;
+            color: #a8d5ff;
+            margin-bottom: 40px;
+            font-weight: 300;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .features {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            font-size: 20px;
+            color: #ffffff;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 24px;
+        }
+
+        .cta-section {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px 50px;
+            font-size: 24px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(245, 87, 108, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(245, 87, 108, 0.6);
+        }
+
+        .contact-info {
+            margin-top: 40px;
+            font-size: 18px;
+            color: #a8d5ff;
+            line-height: 1.8;
+        }
+
+        .contact-info strong {
+            color: #ffffff;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="flyer">
+        <div class="logo-container">
+            <div class="logo-enhanced">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Orbita externa animada -->
+                    <defs>
+                        <linearGradient id="planetGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#0a4d8c;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#1a7dc4;stop-opacity:1" />
+                        </linearGradient>
+                        <linearGradient id="satelliteGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#4facfe;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#00f2fe;stop-opacity:1" />
+                        </linearGradient>
+                        <radialGradient id="glowGradient">
+                            <stop offset="0%" style="stop-color:#4facfe;stop-opacity:0.8" />
+                            <stop offset="100%" style="stop-color:#4facfe;stop-opacity:0" />
+                        </radialGradient>
+                    </defs>
+                    
+                    <!-- Glow effect -->
+                    <circle cx="100" cy="100" r="85" fill="url(#glowGradient)" opacity="0.3">
+                        <animate attributeName="r" values="80;90;80" dur="3s" repeatCount="indefinite"/>
+                    </circle>
+                    
+                    <!-- Planeta principal -->
+                    <circle cx="100" cy="100" r="60" fill="url(#planetGradient)" stroke="#ffffff" stroke-width="3"/>
+                    
+                    <!-- Detalhes do planeta -->
+                    <ellipse cx="100" cy="100" rx="55" ry="30" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.3"/>
+                    <ellipse cx="100" cy="100" rx="45" ry="20" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.2"/>
+                    
+                    <!-- Estrelas de fundo -->
+                    <circle cx="30" cy="40" r="2" fill="#ffffff" opacity="0.8"/>
+                    <circle cx="170" cy="50" r="1.5" fill="#ffffff" opacity="0.6"/>
+                    <circle cx="160" cy="150" r="2" fill="#ffffff" opacity="0.7"/>
+                    <circle cx="40" cy="160" r="1.5" fill="#ffffff" opacity="0.8"/>
+                    
+                    <!-- Satélite orbitando -->
+                    <g transform="rotate(0 100 100)">
+                        <animateTransform
+                            attributeName="transform"
+                            attributeType="XML"
+                            type="rotate"
+                            from="0 100 100"
+                            to="360 100 100"
+                            dur="5s"
+                            repeatCount="indefinite"/>
+                        
+                        <!-- Corpo do satélite -->
+                        <rect x="160" y="95" width="20" height="10" rx="2" fill="url(#satelliteGradient)"/>
+                        <!-- Painéis solares -->
+                        <rect x="155" y="93" width="5" height="14" fill="#ffd700" opacity="0.8"/>
+                        <rect x="180" y="93" width="5" height="14" fill="#ffd700" opacity="0.8"/>
+                        <!-- Antena -->
+                        <line x1="170" y1="95" x2="170" y2="88" stroke="#ffffff" stroke-width="2"/>
+                        <circle cx="170" cy="86" r="3" fill="#4facfe"/>
+                    </g>
+                    
+                    <!-- Órbita -->
+                    <circle cx="100" cy="100" r="80" fill="none" stroke="#4facfe" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.5">
+                        <animate attributeName="stroke-dashoffset" values="0;-10" dur="1s" repeatCount="indefinite"/>
+                    </circle>
+                    
+                    <!-- Texto PLANET -->
+                    <text x="100" y="185" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#0a4d8c" text-anchor="middle">PLANET</text>
+                    
+                    <!-- Texto NET -->
+                    <text x="100" y="200" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#4facfe" text-anchor="middle" letter-spacing="3">NET</text>
+                </svg>
+            </div>
+        </div>
+
+        <div class="content">
+            <h1 class="main-title">INTERNET DE ALTA VELOCIDADE</h1>
+            <p class="subtitle">Conecte-se com o futuro!</p>
+
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <span>Velocidade de até 1 GBPS</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📡</div>
+                    <span>Conexão estável 24/7</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💰</div>
+                    <span>Planos a partir de R$ 79,90</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎮</div>
+                    <span>Perfeito para streaming e games</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🛡️</div>
+                    <span>Suporte técnico especializado</span>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <button class="cta-button">Assine Já!</button>
+            </div>
+
+            <div class="contact-info">
+                <p><strong>📞 Entre em contato:</strong></p>
+                <p>(00) 0000-0000</p>
+                <p><strong>🌐 www.planetnet.com.br</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Adicionar interatividade ao botão
+        document.querySelector('.cta-button').addEventListener('click', function() {
+            alert('Em breve você será redirecionado para nossa página de assinatura!');
+        });
+    </script>
+</body>
+</html>
