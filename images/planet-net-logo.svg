@@ -1,0 +1,24 @@
+<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="logoTitle logoDesc">
+  <title id="logoTitle">Logo Planet Net</title>
+  <desc id="logoDesc">Planeta em azul com trilha orbital e foguete branco</desc>
+  <defs>
+    <linearGradient id="planetGradient" x1="30" y1="20" x2="120" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D9BFF"/>
+      <stop offset="0.45" stop-color="#1150B0"/>
+      <stop offset="1" stop-color="#090E2A"/>
+    </linearGradient>
+    <linearGradient id="orbitGradient" x1="10" y1="100" x2="150" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7BE3FF" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="36" fill="#01030F"/>
+  <circle cx="80" cy="80" r="58" fill="url(#planetGradient)"/>
+  <path d="M16 104C36 142 106 150 142 94" stroke="url(#orbitGradient)" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <g transform="translate(104 62) rotate(-18)">
+    <path d="M0 16C0 7.163 7.163 0 16 0s16 7.163 16 16c0 5.724-2.794 10.785-7.09 13.88L27 46l-11-8-11 8 2.09-16.12C2.794 26.785 0 21.724 0 16Z" fill="#FFFFFF"/>
+    <circle cx="16" cy="16" r="5" fill="#0B1D3F"/>
+  </g>
+  <text x="36" y="138" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="20" fill="#F7FBFF">PLANET</text>
+  <text x="110" y="138" font-family="Poppins, Arial, sans-serif" font-weight="400" font-size="16" fill="#7BE3FF">NET</text>
+</svg>
